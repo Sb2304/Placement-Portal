@@ -75,40 +75,40 @@
 							<% } %>
 				</div>
 			</div>
-			<div class="student-interviews table-responsive">
-				<!-- Student Interviews -->
-				<table class="table table-warning table-hover caption-top">
-					<caption>
-						Interviews
-					</caption>
-					<thead class="table-dark">
+			<div class="student-interviews table-responsive" style="margin-top: 1.5rem;">
+				<h6 style="color: #800000; font-weight: 700; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">
+					Interview History
+				</h6>
+				<table class="table table-hover align-middle" style="border: 1px solid #dee2e6;">
+					<thead style="background-color: #f8f9fa; border-bottom: 2px solid #800000;">
 						<tr>
-							<th scope="col">Company</th>
-							<th scope="col">Date</th>
-							<th scope="col">Result</th>
+							<th scope="col" style="color: #333;">Company</th>
+							<th scope="col" style="color: #333;">Date</th>
+							<th scope="col" style="color: #333;">Result</th>
 						</tr>
 					</thead>
-					<!-- Table Data -->
 					<tbody class="table-group-divider">
 						<% for(let interview of student.interviews){ %>
 							<tr id="<%= interview.company._id %>">
-								<th scope="row">
+								<th scope="row" style="font-weight: 600; color: #444;">
 									<%= interview.company.name %>
 								</th>
 								<td>
 									<%= new Date(interview.company.date).toLocaleDateString() %>
 								</td>
 								<td>
-									<%= interview.result.result %>
+									<span style="text-transform: capitalize; font-weight: 600; color: <%= interview.result.result === 'pass' ? '#155724' : (interview.result.result === 'fail' ? '#721c24' : '#666') %>;">
+										<%= interview.result.result %>
+									</span>
 								</td>
 							</tr>
-							<% } %>
+						<% } %>
 					</tbody>
 				</table>
 			</div>
-			<!-- Delete Student -->
-			<button class="delete-student-button" data-id="<%= student.id %>">
-				Delete&ensp;<i class="fa-solid fa-trash"></i>
+			
+			<button class="delete-student-button btn btn-outline-danger btn-sm mt-3" data-id="<%= student.id %>" style="font-weight: 600;">
+				Delete Student&ensp;<i class="fa-solid fa-trash"></i>
 			</button>
 		</div>
 	</div>
