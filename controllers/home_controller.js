@@ -229,72 +229,69 @@ module.exports.update = async (req, res) => {
 	try {
 		const CHECK = mongoose.Types.ObjectId.isValid(req.params.id);
 		if (!CHECK) {
-			return res.status(200).json({
-				status: "error",
-				message:
-					"Something Went Wrong with your Browser. Please Refresh the Page 🤷‍♂️",
-			});
+			req.flash("error", "Invalid User ID 🤷‍♂️");
+			return res.redirect("back");
 		}
 
-		//If the Logged In User is the same as the Employee's Profile then Update the Profile
+		// Security Check: Only the logged-in user can update their own profile
 		if (req.params.id == req.user.id) {
-			//Find the User by the ID
-			let employee = await Employee.findById(req.params.id);
-			//Call Employee's static method to upload the Profile Picture
-			Employee.uploadedFile(req, res, async (err) => {
-				if (err) {
-					console.log("Error in MULTER: ", err);
-					return res.redirect("back");
-				}
-
-				//Set Name & Email
-				employee.name = req.body.name;
-				employee.email = req.body.email;
-				//Hash the Password
-				if (req.body.password !== employee.password) {
-					const salt = await bcrypt.genSalt(10);
-					const hashedPassword = await bcrypt.hash(
-						req.body.password,
-						salt
-					);
-					employee.password = hashedPassword;
-				}
-
-				//If Incoming File Exists
-				if (req.file) {
-					//If Employee Avatar already exists in the Database
-					if (employee.avatarPath) {
-						//If Employee Avatar already exists in the "/uploads/employees/avatars" Directory
-						if (
-							fs.existsSync(
-								path.join(__dirname, "..", employee.avatarPath)
-							)
-						) {
-							//Delete that Old Avatar
-							fs.unlinkSync(
-								path.join(__dirname, "..", employee.avatarPath)
-							);
-						}
+			
+			// === IF ADMIN (EMPLOYEE) ===
+			if (req.user.role === 'admin' || !req.user.college) {
+				let employee = await Employee.findById(req.params.id);
+				
+				// Use the original Multer file upload for Admins
+				Employee.uploadedFile(req, res, async (err) => {
+					if (err) { console.log("Multer Error: ", err); return res.redirect("back"); }
+					
+					employee.name = req.body.name;
+					employee.email = req.body.email;
+					
+					// Admin password hashing intact so Admin login doesn't break
+					if (req.body.password && req.body.password !== employee.password) {
+						const salt = await bcrypt.genSalt(10);
+						employee.password = await bcrypt.hash(req.body.password, salt);
 					}
-					//Save the New Avatar
-					//Saving the path of the uploaded file into the avatarPath field of the employee
-					employee.avatarPath =
-						Employee.filePath + "/" + req.file.filename;
+					
+					// Admin Avatar upload
+					if (req.file) {
+						if (employee.avatarPath && fs.existsSync(path.join(__dirname, "..", employee.avatarPath))) {
+							fs.unlinkSync(path.join(__dirname, "..", employee.avatarPath));
+						}
+						employee.avatarPath = Employee.filePath + "/" + req.file.filename;
+					}
+					
+					await employee.save();
+					req.flash("success", "Admin Profile Updated Successfully 🎊");
+					return res.redirect("back");
+				});
+			} 
+			
+			// === IF STUDENT ===
+			else if (req.user.role === 'student' || req.user.college) {
+				let student = await Student.findById(req.params.id);
+				
+				// Standard text update (No file upload to keep it lightweight)
+				student.name = req.body.name;
+				student.email = req.body.email;
+				
+				// Raw password update (No encryption, per our fast-track plan)
+				if (req.body.password) {
+					student.password = req.body.password;
 				}
-				//Save the Employee
-				await employee.save();
-
-				req.flash("success", "Profile Updated Successfully 🎊 🥳");
+				
+				await student.save();
+				req.flash("success", "Student Profile Updated Successfully 🎓");
 				return res.redirect("back");
-			});
+			}
+			
 		} else {
 			req.flash("error", "Unauthorized ❌");
 			return res.status(401).send("Unauthorized");
 		}
 	} catch (error) {
-		console.log(error);
-		const obj = DBValidation(req, res, error);
-		req.flash("error", obj.message);
+		console.log("Error updating profile:", error);
+		req.flash("error", "Could not update profile.");
 		return res.redirect("back");
 	}
 };

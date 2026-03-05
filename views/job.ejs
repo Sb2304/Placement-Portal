@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="<%= assetPath('css/jobs.css') %>" />
 
-<div style="padding: 3rem 1rem; background: #f4f6f9; min-height: 85vh;">
+<div style="padding: 8rem 1rem 3rem 1rem; background: #f4f6f9; min-height: 85vh;">
     <div style="max-width: 1000px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
         <h2 style="border-bottom: 2px solid #007bff; padding-bottom: 1rem; margin-bottom: 2rem; color: #333;">
             Opportunities Board 💼
@@ -17,7 +17,7 @@
                         <tr>
                             <th>Company Name</th>
                             <th>Interview Date</th>
-                            <th style="text-align: right;">Action</th>
+                            <th style="text-align: right;">Action / Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -26,13 +26,44 @@
                                 <td style="font-size: 1.1rem; font-weight: 500;"><%= company.name %></td>
                                 <td><%= new Date(company.date).toLocaleDateString() %></td>
                                 <td style="text-align: right;">
+                                    
                                     <% if (locals.user && locals.user.college) { %>
-                                        <form action="/students/apply/<%= company._id %>" method="POST" style="margin: 0;">
-                                            <button type="submit" class="btn btn-success btn-sm">Apply Now</button>
-                                        </form>
+                                        <% 
+                                            // Check if this student's ID exists inside this company's interview list
+                                            let hasApplied = company.interviews.some(
+                                                interview => interview.student && interview.student._id.toString() === locals.user._id.toString()
+                                            );
+                                        %>
+                                        
+                                        <% if (hasApplied) { %>
+                                            <button class="btn btn-secondary btn-sm" disabled style="cursor: not-allowed; opacity: 0.8;">Applied ✅</button>
+                                        <% } else { %>
+                                            <form action="/students/apply/<%= company._id %>" method="POST" style="margin: 0;">
+                                                <button type="submit" class="btn btn-success btn-sm">Apply Now</button>
+                                            </form>
+                                        <% } %>
+                                        
                                     <% } else { %>
-                                        <span style="color: #666; font-size: 0.9rem;">(Student View Only)</span>
+                                        <details style="display: inline-block; text-align: right;">
+                                            <summary style="cursor: pointer; color: #007bff; font-weight: 600; outline: none;">
+                                                Applicants (<%= company.interviews.length %>)
+                                            </summary>
+                                            <div style="background: #f8f9fa; border: 1px solid #ddd; border-radius: 5px; padding: 10px; margin-top: 8px; text-align: left; min-width: 180px; max-height: 150px; overflow-y: auto; position: absolute; z-index: 10; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                                <% if (company.interviews.length === 0) { %>
+                                                    <span style="font-size: 0.85rem; color: #666;">No applications yet.</span>
+                                                <% } else { %>
+                                                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
+                                                        <% for(let interview of company.interviews) { %>
+                                                            <% if (interview.student) { %>
+                                                                <li style="border-bottom: 1px solid #eee; padding: 6px 0;">🎓 <%= interview.student.name %></li>
+                                                            <% } %>
+                                                        <% } %>
+                                                    </ul>
+                                                <% } %>
+                                            </div>
+                                        </details>
                                     <% } %>
+                                    
                                 </td>
                             </tr>
                         <% } %>

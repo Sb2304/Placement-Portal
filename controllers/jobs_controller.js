@@ -3,8 +3,16 @@ const Company = require("../models/company");
 //Displays the Job Portal Page
 module.exports.portal = async function (req, res) {
 	try {
-        // Fetch all the companies/opportunities created by the Admin
-		let companies = await Company.find({}).sort({ date: 1 });
+        // Fetch companies and populate the interviews array to see which students applied
+		let companies = await Company.find({})
+            .populate({
+                path: 'interviews',
+                populate: {
+                    path: 'student',
+                    select: 'name email' // We just need their name to display to the Admin
+                }
+            })
+            .sort({ date: 1 });
 
 		return res.render("job", {
 			title: "Opportunities Board 💼",
