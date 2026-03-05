@@ -2,135 +2,105 @@
 <link rel="stylesheet" href="<%= assetPath('css/hamburger-menu.css') %>" />
 <script defer src="<%= assetPath('js/_header.js') %>"></script>
 
-<!-- If User is not logged in -->
 <% if (!locals.user) { %>
-<!-- User Flag -->
 <input type="hidden" id="User" value="false" />
-<!-- Header -->
-<header style="justify-content: center" class="unsigned">
-	<!-- Logo -->
-	<div
-		class="logo"
-		onclick="window.location.href='/';"
-		style="cursor: pointer"
-	>
-		<img src="<%= assetPath('images/logo.png') %>" alt="Logo" />
-	</div>
-	<!-- Title -->
-	<h1>Employee Login</h1>
+<header style="justify-content: center; background: white; border-bottom: 3px solid #800000; box-shadow: 0 2px 10px rgba(0,0,0,0.05);" class="unsigned">
+    <div class="logo" onclick="window.location.href='/';" style="cursor: pointer; display: flex; align-items: center; gap: 10px; text-decoration: none;">
+        <i class="fa-solid fa-graduation-cap" style="font-size: 2.2rem; color: #800000;"></i>
+        <div style="display: flex; flex-direction: column; text-align: left;">
+            <span style="font-size: 1.5rem; font-weight: 800; color: #800000; line-height: 1;">JIET</span>
+            <span style="font-size: 0.85rem; font-weight: 600; color: #555; letter-spacing: 1px; text-transform: uppercase;">Placement Portal</span>
+        </div>
+    </div>
 </header>
 <% } %>
 
-<!-- If User is logged in -->
 <% if (locals.user) { %>
-<!-- User Flag -->
 <input type="hidden" id="User" value="true" />
-<!-- Header -->
-<header style="justify-content: space-between" class="signed">
-	<!-- Logo -->
-	<div
-		class="logo"
-		onclick="window.location.href='/';"
-		style="cursor: pointer"
-	>
-		<img src="<%= assetPath('images/logo.png') %>" alt="Logo" />
-	</div>
-	<!-- Navbar -->
-	<nav class="navbar">
-		<!-- Normal Nav Links -->
-		<ul class="normal">
-			<li class="nav-links">
-				<a href="/" class="active home"
-					>Dashboard&ensp;<i class="fa-solid fa-house"></i
-				></a>
-			</li>
-			<li class="nav-links">
-				<a href="/jobs" class="jobs"
-					>Job Portal&ensp;<i class="fa-solid fa-briefcase"></i
-				></a>
-			</li>
-			<li class="nav-links">
-				<a href="/profile/<%= locals.user.id %>" class="profile"
-					>Profile&ensp;<i class="fa-solid fa-user"></i
-				></a>
-			</li>
-			<li class="nav-btns">
-				<a href="/report"
-					>Download Report&ensp;<i class="fa-solid fa-cloud-arrow-down"></i
-				></a>
-			</li>
-			<li class="nav-btns">
-				<a href="/destroy-session"
-					>Logout&ensp;<i class="fa-solid fa-right-from-bracket"></i
-				></a>
-			</li>
-		</ul>
-		<!-- Responsive Nav Links -->
-		<ul class="responsive">
-			<li class="nav-links">
-				<a href="/" class="active home"
-					>Dashboard&ensp;<i class="fa-solid fa-house"></i
-				></a>
-			</li>
-			<li class="nav-links">
-				<a href="/jobs" class="jobs"
-					>Job Portal&ensp;<i class="fa-solid fa-briefcase"></i
-				></a>
-			</li>
-			<li class="nav-links">
-				<a href="/profile/<%= locals.user.id %>" class="profile"
-					>Profile&ensp;<i class="fa-solid fa-user"></i
-				></a>
-			</li>
-			<li class="nav-btns">
-				<a href="/report">Data</a>
-			</li>
-			<li class="nav-btns">
-				<a href="/destroy-session">Logout</a>
-			</li>
-		</ul>
-		<!-- Hamburger Menu -->
-		<div class="menu-wrap">
-			<input type="checkbox" class="toggler" />
-			<div class="hamburger"><div></div></div>
-			<div class="menu">
-				<div>
-					<div>
-						<ul>
-							<li class="nav-links">
-								<a href="/" class="active home"
-									>Dashboard&ensp;<i class="fa-solid fa-house"></i
-								></a>
-							</li>
-							<li class="nav-links">
-								<a href="/jobs" class="jobs"
-									>Job Portal&ensp;<i class="fa-solid fa-briefcase"></i
-								></a>
-							</li>
-							<li class="nav-links">
-								<a href="/profile/<%= locals.user.id %>" class="profile"
-									>Profile&ensp;<i class="fa-solid fa-user"></i
-								></a>
-							</li>
-							<li class="nav-btns">
-								<a href="/report"
-									>Download Report&ensp;<i
-										class="fa-solid fa-cloud-arrow-down"
-									></i
-								></a>
-							</li>
-							<li class="nav-btns">
-								<a href="/destroy-session"
-									>Logout&ensp;<i
-										class="fa-solid fa-right-from-bracket"
-									></i
-								></a>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</nav>
+<header style="justify-content: space-between; background: white; border-bottom: 3px solid #800000; box-shadow: 0 2px 10px rgba(0,0,0,0.05);" class="signed">
+    <div class="logo" onclick="window.location.href='/';" style="cursor: pointer; display: flex; align-items: center; gap: 10px; text-decoration: none;">
+        <i class="fa-solid fa-graduation-cap" style="font-size: 2.2rem; color: #800000;"></i>
+        <div style="display: flex; flex-direction: column; text-align: left;">
+            <span style="font-size: 1.5rem; font-weight: 800; color: #800000; line-height: 1;">JIET</span>
+            <span style="font-size: 0.85rem; font-weight: 600; color: #555; letter-spacing: 1px; text-transform: uppercase;">Placement Portal</span>
+        </div>
+    </div>
+    <nav class="navbar">
+        <ul class="normal">
+            <li class="nav-links">
+                <a href="/" class="active home" style="color: #333;">Dashboard&ensp;<i class="fa-solid fa-house"></i></a>
+            </li>
+            <li class="nav-links">
+                <a href="/jobs" class="jobs" style="color: #333;">Job Portal&ensp;<i class="fa-solid fa-briefcase"></i></a>
+            </li>
+            <li class="nav-links">
+                <a href="/profile/<%= locals.user.id %>" class="profile" style="color: #333;">Profile&ensp;<i class="fa-solid fa-user"></i></a>
+            </li>
+            <li class="nav-btns">
+                <% if (!locals.user.college) { %>
+                    <a href="/report/download" class="btn" style="margin-right: 15px; background: white; color: #800000; border: 1px solid #800000; font-weight: bold; border-radius: 5px;">
+                        Report <i class="fa-solid fa-cloud-arrow-down"></i>
+                    </a>
+                <% } %>
+            </li>
+            <li class="nav-btns">
+                <a href="/destroy-session" class="btn" style="background: #800000; color: white; border: none; font-weight: bold; border-radius: 5px; padding: 8px 15px;">
+                    Logout&ensp;<i class="fa-solid fa-right-from-bracket"></i>
+                </a>
+            </li>
+        </ul>
+        
+        <ul class="responsive">
+            <li class="nav-links">
+                <a href="/" class="active home">Dashboard&ensp;<i class="fa-solid fa-house"></i></a>
+            </li>
+            <li class="nav-links">
+                <a href="/jobs" class="jobs">Job Portal&ensp;<i class="fa-solid fa-briefcase"></i></a>
+            </li>
+            <li class="nav-links">
+                <a href="/profile/<%= locals.user.id %>" class="profile">Profile&ensp;<i class="fa-solid fa-user"></i></a>
+            </li>
+            <% if (!locals.user.college) { %>
+                <li class="nav-btns">
+                    <a href="/report/download">Report</a>
+                </li>
+            <% } %>
+            <li class="nav-btns">
+                <a href="/destroy-session">Logout</a>
+            </li>
+        </ul>
+        
+        <div class="menu-wrap">
+            <input type="checkbox" class="toggler" />
+            <div class="hamburger"><div></div></div>
+            <div class="menu">
+                <div>
+                    <div>
+                        <ul>
+                            <li class="nav-links">
+                                <a href="/" class="active home">Dashboard&ensp;<i class="fa-solid fa-house"></i></a>
+                            </li>
+                            <li class="nav-links">
+                                <a href="/jobs" class="jobs">Job Portal&ensp;<i class="fa-solid fa-briefcase"></i></a>
+                            </li>
+                            <li class="nav-links">
+                                <a href="/profile/<%= locals.user.id %>" class="profile">Profile&ensp;<i class="fa-solid fa-user"></i></a>
+                            </li>
+                            <li class="nav-btns">
+                                <% if (!locals.user.college) { %>
+                                    <a href="/report/download" class="btn btn-outline-dark" style="margin-bottom: 15px;">
+                                        Report <i class="fa-solid fa-cloud-arrow-down"></i>
+                                    </a>
+                                <% } %>
+                            </li>
+                            <li class="nav-btns">
+                                <a href="/destroy-session">Logout&ensp;<i class="fa-solid fa-right-from-bracket"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
 </header>
 <% } %>

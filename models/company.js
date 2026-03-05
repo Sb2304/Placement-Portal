@@ -13,6 +13,16 @@ const companySchema = new mongoose.Schema(
 			trim: true,
 			required: true,
 		},
+		role: {
+            type: String,
+            trim: true,
+            default: "Software Engineer", 
+        },
+        tags: {
+            type: String,
+            trim: true,
+            default: "", 
+		},
 		results: [
 			{
 				type: mongoose.Schema.Types.ObjectId,

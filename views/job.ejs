@@ -23,13 +23,34 @@
                     <tbody>
                         <% for(let company of companies) { %>
                             <tr>
-                                <td style="font-size: 1.1rem; font-weight: 500;"><%= company.name %></td>
-                                <td><%= new Date(company.date).toLocaleDateString() %></td>
-                                <td style="text-align: right;">
+                                <td style="vertical-align: middle;">
+                                    <div style="font-size: 1.2rem; font-weight: 700; color: #333;"><%= company.name %></div>
+                                    <div style="color: #007bff; font-weight: 500; font-size: 0.95rem; margin-bottom: 6px;">
+                                        <%= company.role || 'Software Engineer' %>
+                                    </div>
+                                    
+                                    <% if (company.tags) { %>
+                                        <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                                            <% company.tags.split(',').forEach(function(tag) { %>
+                                                <% if(tag.trim() !== '') { %>
+                                                    <span style="background: #e9ecef; color: #495057; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; border: 1px solid #ced4da;">
+                                                        <%= tag.trim() %>
+                                                    </span>
+                                                <% } %>
+                                            <% }); %>
+                                        </div>
+                                    <% } %>
+                                </td>
+                                
+                                <td style="font-weight: 500; vertical-align: middle;">
+                                    <%= new Date(company.date).toLocaleDateString() %>
+                                </td>
+                                
+                                <td style="text-align: right; vertical-align: middle;">
                                     
                                     <% if (locals.user && locals.user.college) { %>
                                         <% 
-                                            // Check if this student's ID exists inside this company's interview list
+                                            // Student View
                                             let hasApplied = company.interviews.some(
                                                 interview => interview.student && interview.student._id.toString() === locals.user._id.toString()
                                             );
@@ -44,18 +65,18 @@
                                         <% } %>
                                         
                                     <% } else { %>
-                                        <details style="display: inline-block; text-align: right;">
-                                            <summary style="cursor: pointer; color: #007bff; font-weight: 600; outline: none;">
+                                        <details style="display: inline-block; text-align: right; position: relative;">
+                                            <summary style="cursor: pointer; color: #007bff; font-weight: 600; outline: none; padding: 5px 10px; border: 1px solid #007bff; border-radius: 5px; transition: all 0.2s;">
                                                 Applicants (<%= company.interviews.length %>)
                                             </summary>
-                                            <div style="background: #f8f9fa; border: 1px solid #ddd; border-radius: 5px; padding: 10px; margin-top: 8px; text-align: left; min-width: 180px; max-height: 150px; overflow-y: auto; position: absolute; z-index: 10; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                            <div style="background: white; border: 1px solid #ddd; border-radius: 5px; padding: 10px; margin-top: 5px; text-align: left; min-width: 200px; max-height: 150px; overflow-y: auto; position: absolute; top: 100%; right: 0; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
                                                 <% if (company.interviews.length === 0) { %>
                                                     <span style="font-size: 0.85rem; color: #666;">No applications yet.</span>
                                                 <% } else { %>
                                                     <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem;">
                                                         <% for(let interview of company.interviews) { %>
                                                             <% if (interview.student) { %>
-                                                                <li style="border-bottom: 1px solid #eee; padding: 6px 0;">🎓 <%= interview.student.name %></li>
+                                                                <li style="border-bottom: 1px solid #eee; padding: 8px 0; color: #333;">🎓 <%= interview.student.name %></li>
                                                             <% } %>
                                                         <% } %>
                                                     </ul>

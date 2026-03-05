@@ -14,7 +14,7 @@ const { DBValidation } = require("../config/middleware");
 //Creates a New Company Visit
 module.exports.add = async (req, res) => {
 	try {
-		let { company, date } = req.body;
+		let { company, date, role, tags } = req.body;
 		let COMPANY = await Company.findOne({
 			name: company,
 			date: date,
@@ -28,12 +28,15 @@ module.exports.add = async (req, res) => {
 		}
 
 		//Create a new Company
-		COMPANY = await Company.create({ name: company, date: date });
+		COMPANY = await Company.create({ name: company, date: date,role: role,
+            tags: tags });
 
 		let obj = {
 			id: COMPANY._id,
 			name: COMPANY.name,
 			date: date,
+			role: COMPANY.role,
+            tags: COMPANY.tags
 		};
 
 		//Send the response
