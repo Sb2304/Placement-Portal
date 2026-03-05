@@ -16,5 +16,8 @@ router.post("/apply/:id", passport.checkStudentAuthentication, studentsControlle
 // Admin Routes
 router.post("/add", passport.checkAuthentication, studentsController.add);
 router.get("/destroy/:id", passport.checkAuthentication, studentsController.delete);
+// Student Skill Management
+router.post("/add-skill", passport.checkStudentAuthentication, studentsController.addSkill);
+router.post("/remove-skill", passport.checkStudentAuthentication, studentsController.removeSkill);
 
 module.exports = router;

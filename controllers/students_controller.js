@@ -241,3 +241,36 @@ module.exports.apply = async (req, res) => {
 		return res.redirect("back");
 	}
 };
+// Add a skill to Student Profile
+module.exports.addSkill = async (req, res) => {
+	try {
+		let student = await Student.findById(req.user._id);
+		if (!student.skills) student.skills = []; // Safety check
+		
+		if (!student.skills.includes(req.body.skill)) {
+			student.skills.push(req.body.skill);
+			await student.save();
+			req.flash("success", "Skill added to your profile! 🎯");
+		}
+		return res.redirect("back");
+	} catch (error) {
+		console.log("Error adding skill:", error);
+		req.flash("error", "Could not add skill.");
+		return res.redirect("back");
+	}
+};
+
+// Remove a skill from Student Profile
+module.exports.removeSkill = async (req, res) => {
+	try {
+		let student = await Student.findById(req.user._id);
+		student.skills = student.skills.filter(s => s !== req.body.skill);
+		await student.save();
+		req.flash("success", "Skill removed from profile.");
+		return res.redirect("back");
+	} catch (error) {
+		console.log("Error removing skill:", error);
+		req.flash("error", "Could not remove skill.");
+		return res.redirect("back");
+	}
+};

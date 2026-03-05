@@ -14,6 +14,7 @@ const studentSchema = new mongoose.Schema(
 		scores: [{ type: mongoose.Schema.Types.ObjectId, ref: "Score" }],
 		results: [{ type: mongoose.Schema.Types.ObjectId, ref: "Result" }],
 		avatar: { type: String },
+		skills: [{ type: String, trim: true }]
 	},
 	{ timestamps: true }
 );
