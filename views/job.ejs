@@ -1,0 +1,44 @@
+<link rel="stylesheet" href="<%= assetPath('css/jobs.css') %>" />
+
+<div style="padding: 3rem 1rem; background: #f4f6f9; min-height: 85vh;">
+    <div style="max-width: 1000px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <h2 style="border-bottom: 2px solid #007bff; padding-bottom: 1rem; margin-bottom: 2rem; color: #333;">
+            Opportunities Board 💼
+        </h2>
+        
+        <% if (!companies || companies.length === 0) { %>
+            <div style="text-align: center; padding: 3rem;">
+                <p style="font-size: 1.2rem; color: #666;">No upcoming interviews posted at the moment.</p>
+            </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Interview Date</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for(let company of companies) { %>
+                            <tr>
+                                <td style="font-size: 1.1rem; font-weight: 500;"><%= company.name %></td>
+                                <td><%= new Date(company.date).toLocaleDateString() %></td>
+                                <td style="text-align: right;">
+                                    <% if (locals.user && locals.user.college) { %>
+                                        <form action="/students/apply/<%= company._id %>" method="POST" style="margin: 0;">
+                                            <button type="submit" class="btn btn-success btn-sm">Apply Now</button>
+                                        </form>
+                                    <% } else { %>
+                                        <span style="color: #666; font-size: 0.9rem;">(Student View Only)</span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</div>
