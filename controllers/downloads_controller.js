@@ -141,26 +141,19 @@ module.exports.downloadReport = async function (req, res) {
 			for (let interview of student.interviews) {
 				let OBJ = {};
 
-				const react = student.scores.find(
-					(score) => score.course.name === "react"
-				);
-				const web = student.scores.find(
-					(score) => score.course.name === "web development"
-				);
-				const dsa = student.scores.find(
-					(score) => score.course.name === "data structures & algorithms"
-				);
-
 				OBJ["Student ID"] = `${student._id.toString()}`;
-				OBJ["Student Name"] = `${Capitalize(student.name)}`;
-				OBJ["Student Age"] = `${student.age}`;
-				OBJ["Student Gender"] = `${Capitalize(student.gender)}`;
-				OBJ["Student Batch"] = `${student.batch.name}`;
-				OBJ["Student College"] = `${Capitalize(student.college)}`;
-				OBJ["Student Status"] = `${Capitalize(student.status)}`;
-				OBJ["React Score"] = `${react.score}`;
-				OBJ["Web Development Score"] = `${web.score}`;
-				OBJ["Data Structures & Algorithms Score"] = `${dsa.score}`;
+                OBJ["Student Name"] = `${Capitalize(student.name)}`;
+                OBJ["Student Email"] = `${student.email}`;
+                OBJ["Student Age"] = `${student.age}`;
+                OBJ["Student Gender"] = `${Capitalize(student.gender)}`;
+                OBJ["Student Batch"] = `${student.batch.name}`;
+                OBJ["Student College"] = `${Capitalize(student.college)}`;
+                OBJ["Student Status"] = `${Capitalize(student.status)}`;
+                
+                // Format the skills array into a clean comma-separated string
+                OBJ["Technical Skills"] = (student.skills && student.skills.length > 0) 
+                    ? student.skills.join(", ") 
+                    : "No skills added";
 				OBJ["Interview Company"] = `${Capitalize(interview.company.name)}`;
 				OBJ["Interview Date"] = `${new Date(
 					interview.company.date
