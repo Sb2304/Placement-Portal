@@ -1,144 +1,63 @@
-# 𝐏𝐥𝐚𝐜𝐞𝐦𝐞𝐧𝐭 𝐂𝐞𝐥𝐥 𝐀𝐩𝐩𝐥𝐢𝐜𝐚𝐭𝐢𝐨𝐧 🚀
+JIET Placement Portal 🎓💼
 
-<br/>
-<p align="justify">
-<img src="https://user-images.githubusercontent.com/76626529/192254840-ee37fd49-2530-4fe4-a9f6-a17bb5dee91b.png">
-</p>
+A comprehensive, full-stack web application designed to streamline the recruitment process for the Training and Placement Cell at JIET. Built to manage student portfolios, track technical skills, and schedule campus interview drives efficiently.
+🚀 Features
+Admin Control Center
 
-## ⭐ Introduction
+    Dashboard Analytics: Track total registered students and active campus recruitment drives at a glance.
 
-The Placement Cell Application is a Full Stack Application built using MongoDB, ExpressJS, NodeJS, EJS, Express Partials-Layouts, GulpJS, Vanilla JS & implements RestFul CRUD APIs along with CRUD Operations.
-This project is basically used for the purpose of assigning students to the interview slots of the incoming companies for the visit, at the backend for the employees to work. It manages both student & interview information along with the company visits.
-This website is only restricted for the use of employees.
+    Student Management: Register new students, assign batches, and maintain detailed academic records.
 
-This website is completely Responsive across all the Devices.
+    Interview Scheduling: Post upcoming job opportunities, including company name, specific job roles (e.g., "Frontend Developer", "Java Developer"), and skill tags.
 
--  Employee can create an account or signup. Employee can login using the credentials.
--  Employee can create students in the student's section using the form.
--  Employee can create companies that are visiting in the interviews's section using the form.
--  Student's List contains students with the student data along with the list of assigned interviews.
--  Company's List contains companies with the list of students in the assigned interview slots along with the results.
--  Employee can add empty interview slots in a company, assign students to the interview slots along with the results, delete the empty interview slots, delete the student from the interview slot, edit & update the student's interview result.
--  Front End & Back End Validation for uploading Image Files less than equal to 3MB.
--  The CSV Parser converts JSON to CSV File format & downloads the student report with all the details into your system.
--  Job Portal page contains a list of all the open dummy jobs which on click navigates to the real job portal at indeed.com
--  Users can update their profiles.
+    Result Tracking: Allocate students to specific interview slots and update their application status (Pass, Fail, On Hold, Not Attended).
 
-   <br/>
-   <p align="center">
-   <img src="https://user-images.githubusercontent.com/76626529/192450122-842c2578-c742-4922-988b-4b141195cfed.png">
-   </p>
+    Data Export: Secure, one-click CSV download of all student data and interview records (exclusive to Admins).
 
-   <br/>
-   <br/>
+Student Portal
 
-## 🔥 Getting Started With The Project
+    Custom Profiles: Personalized dashboard displaying current placement status and batch information.
 
--  Fork the Project in your Repository.
--  Clone the Forked Repository in your Local System.
--  Install & Configure - NodeJS, MongoDB, Robo3T, POSTMAN.
--  Create '.env' file & Set the Environment Variables in it, as per the 'ENV_FORMAT.json' file.
--  Run 'npm install' in GitBash Terminal
--  If you want to run the project in development mode locally then go to '.env' file & set, <br/>
-   ENVIRONMENT=development <br/>
-   DEPLOYMENT=local
--  If you want to run the project in production mode then go to '.env' file & set, <br/>
-   ENVIRONMENT=production <br/>
-   DEPLOYMENT=local/other/Heroku/AWS
--  For Development Mode: <br/>
-   Run 'npm run dev_start' in GitBash Terminal
--  For Production Mode: <br/>
-   Run 'npm run prod_start' in GitBash Terminal
--  Enjoy :)
+    Skill Tracking: Interactive UI to add and manage technical skills (e.g., React, Node.js, DSA).
 
-For any issues related to the project, raise an ISSUE for the respective Repository.
-<br/>
-<br/>
+    Opportunity Board: Browse upcoming company visits, view required job roles/tags, and apply for interviews directly.
 
-## 🔨 Tools Used
+🛠️ Tech Stack
 
-<p align="justify">
-<img height="140" width="140" src="https://www.w3.org/html/logo/downloads/HTML5_Logo_256.png">
-<img height="140" width="140" src="https://logodix.com/logo/470309.png">
-<img height="140" width="140" src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png">
-<img height="140" width="140" src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Bootstrap_logo.svg">
-<img height="140" width="140" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv2l-4Y-ZVZm77rzV9CRJxmgNPpy36zgePIA&usqp=CAU">
-<img height="140" width="140" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMX7p-_Zo1LqsEfO1v3B6Zw0Jgvhk4vo1fKA&usqp=CAU">
-<img height="140" width="140" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRASBParCnQhsRkKZ8opkkRjtk9XJ-MHdy0jA&usqp=CAU">
-<img height="140" width="140" src="https://code.visualstudio.com/assets/apple-touch-icon.png">
-</p>
+    Frontend: EJS (Embedded JavaScript), HTML5, CSS3, Bootstrap 5
 
--  Library:
-   -  bcryptjs
-   -  connect-flash
-   -  connect-mongo
-   -  cookie-parser
-   -  cors
-   -  crypto
-   -  csv-stringify
-   -  del
-   -  dotenv
-   -  ejs
-   -  express
-   -  express-ejs-layouts
-   -  express-session
-   -  express-validator
-   -  gulp-cssnano
-   -  gulp-imagemin
-   -  gulp-rev
-   -  gulp-sass
-   -  gulp-uglify-es
-   -  json2csv
-   -  mongoose
-   -  morgan
-   -  multer
-   -  node-sass-middleware
-   -  nodemon
-   -  noty
-   -  passport
-   -  passport-google-oauth
-   -  passport-local
-   -  rotating-file-stream
-   -  validator
--  Framework: ExpressJS, Bootstrap
--  Database: MongoDB
--  Version Control System: Git
--  VCS Hosting: GitHub
--  Programming / Scripting: Vanilla JavaScript
--  Front-End: SCSS, EJS
--  Runtime Environment: NodeJS
--  Integrated Development Environment: VSCode
-   <br/>
-   <br/>
+    Backend: Node.js, Express.js
 
-## 🔗 Links
+    Database: MongoDB (with Connect-Mongo for session storage)
 
-> ## Checkout the Website [Web Application](https://placement-cell-application.onrender.com)
->
-> ## Checkout the Application Demo Video [YouTube](https://www.youtube.com/watch?v=JI-lPvpq-WI)
+    Authentication: Passport.js (Local Strategy for secure Email/Password login)
 
-<br/>
+    Styling: Custom UI theme matching academic branding (Maroon & White)
 
-## 💻 Screens
+⚙️ Installation & Setup
 
-<p align="justify">
-<img src="https://user-images.githubusercontent.com/76626529/192450649-a4c855d3-2417-4678-84d9-0517e6562e7b.png">
-<img src="https://user-images.githubusercontent.com/76626529/192450656-1570b890-83f2-4d84-aa77-c9fc62f73b02.png">
-<img src="https://user-images.githubusercontent.com/76626529/192450632-8825baea-ea52-4c5b-a591-92de012a725f.png">
-<img src="https://user-images.githubusercontent.com/76626529/192784782-8f846b00-e5c4-4e47-abc1-df7ca142a53d.png">  
-<img src="https://user-images.githubusercontent.com/76626529/192450644-fd3c4751-54aa-4c3c-b3b9-e959fca3c6e5.png">
-</p>
+    Clone the repository:
+    Bash
 
-<br/>
+    git clone <your-repo-link>
+    cd placement-portal
 
-## 🐦 Follow Me:
+    Install dependencies:
+    Bash
 
-> [Dev Community](https://dev.to/ayushkanduri)
+    npm install
 
-> [Twitter](https://twitter.com/ayush_codes)
+    Configure Environment Variables:
+    Create a .env file in the root directory and add your MongoDB URI and Session Secret:
+    Code snippet
 
-> [LinkedIn](https://www.linkedin.com/in/ayushkanduri/)
+    PORT=8000
+    MONGODB_URI=your_mongodb_connection_string
+    SESSION_SECRET=your_secret_key
 
-> [YouTube](https://www.youtube.com/channel/UC6c1ajC_2jF7wQp7Y13t2bg)
+    Start the server:
+    Bash
 
-I hope you like the project. Thanks for reading :)
+    npm start
+
+    The server will run on http://localhost:8000
