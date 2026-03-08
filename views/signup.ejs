@@ -1,70 +1,75 @@
 <link rel="stylesheet" href="<%= assetPath('css/signup.css') %>" />
 <script defer src="<%= assetPath('js/signup.js') %>"></script>
 
-<!-- Login Container -->
-<div class="login_container">
-	<div id="login">
-		<!-- Login Form -->
-		<form action="/create-user" method="post">
-			<h2>Admin</h2>
-			<div class="form-group">
-				<label for="name">Name</label>
-				<input
-					type="text"
-					class="form-control"
-					id="name"
-					aria-describedby="nameHelp"
-					placeholder="Enter your Name"
-					name="name"
-					required
-				/>
-			</div>
-			<div class="form-group">
-				<label for="email">Email Address</label>
-				<input
-					type="email"
-					class="form-control"
-					id="email"
-					aria-describedby="emailHelp"
-					placeholder="Enter your Email"
-					name="email"
-					required
-				/>
-			</div>
-			<div class="form-group">
-				<label for="password">Password</label>
-				<input
-					type="password"
-					class="form-control"
-					id="password"
-					placeholder="Password"
-					name="password"
-					required
-				/>
-			</div>
-			<div class="form-group">
-				<label for="confirm_password">Confirm Password</label>
-				<input
-					type="password"
-					class="form-control"
-					id="confirm_password"
-					placeholder="Confirm Password"
-					name="confirm_password"
-					required
-				/>
-			</div>
-			<button type="submit" class="btn signup-btn">Sign Up</button>
-			<!-- Social Login & Login -->
-			<div class="social-login">
-				<button class="btn login-btn">Login</button>
-				<button class="btn google-btn">
-					Login with Google&emsp;
-					<img
-						src="<%= assetPath('images/google-logo.png') %>"
-						alt="Google Logo"
-					/>
-				</button>
-			</div>
-		</form>
-	</div>
+<div class="login_container" style="display: flex; justify-content: center; align-items: flex-start; margin: 0 auto; padding: 2rem 2rem 2rem 2rem; min-height: 80vh; max-width: 1200px;">
+    
+    <div id="login" style="flex: 1; min-width: 320px; max-width: 450px; background: rgba(255, 245, 219, 0.95); padding: 2.5rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border: 2px solid #007bff;">
+        
+        <form action="/create-user" method="post" style="height: 100%; display: flex; flex-direction: column;">
+            <h2 style="color: #007bff; text-align: center; margin-bottom: 2rem; font-weight: 700;">Admin Registration</h2>
+            
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label for="name" style="font-weight: 600; margin-bottom: 0.5rem; display: block; color: #333;">Full Name</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="name"
+                    placeholder="Enter your Name"
+                    name="name"
+                    required
+                    style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px;"
+                />
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label for="email" style="font-weight: 600; margin-bottom: 0.5rem; display: block; color: #333;">Email Address</label>
+                <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    placeholder="Enter your Email"
+                    name="email"
+                    required
+                    style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px;"
+                />
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label for="password" style="font-weight: 600; margin-bottom: 0.5rem; display: block; color: #333;">Password</label>
+                <input
+                    type="password"
+                    class="form-control"
+                    id="password"
+                    placeholder="Password"
+                    name="password"
+                    required
+                    style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px;"
+                />
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 2rem;">
+                <label for="confirm_password" style="font-weight: 600; margin-bottom: 0.5rem; display: block; color: #333;">Confirm Password</label>
+                <input
+                    type="password"
+                    class="form-control"
+                    id="confirm_password"
+                    placeholder="Confirm Password"
+                    name="confirm_password"
+                    required
+                    style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px;"
+                />
+            </div>
+            
+            <button type="submit" class="btn signup-btn" style="background-color: #007bff; color: white; width: 100%; font-size: 1.1rem; padding: 0.8rem; border-radius: 8px; font-weight: bold; margin-bottom: 1.5rem; border: none;">
+                Register
+            </button>
+            
+            <div class="social-login" style="display: flex; flex-direction: column; gap: 1rem; margin-top: auto;">
+                <button type="button" onclick="window.location.href='/';" class="btn login-btn" style="background: transparent; border: 2px solid #007bff; color: #007bff; width: 100%; padding: 0.6rem; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                    Back to Login
+                </button>
+            </div>
+            
+        </form>
+    </div>
 </div>
